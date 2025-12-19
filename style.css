@@ -1,0 +1,58 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #222;
+  overflow-x: hidden;
+  position: relative;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100px;
+}
+
+.box {
+  position: absolute;
+  top: 50%;
+  width: 100px;
+  height: 100px;
+  transform: translateY(-50%);
+  border-radius: 10px;
+}
+
+.box.left {
+  background-color: #4CAF50;
+  left: 0;
+  animation: moveRight 3s forwards;
+}
+
+.box.right {
+  background-color: #f44336;
+  right: 0;
+  animation: moveLeft 3s forwards;
+}
+
+/* Animation moving right from left edge to center */
+@keyframes moveRight {
+  0% {
+    left: 0;
+  }
+  100% {
+    left: calc(50vw - 110px); /* center minus box width + gap */
+  }
+}
+
+/* Animation moving left from right edge to center */
+@keyframes moveLeft {
+ 0% {
+    right: 0;
+  }
+  100% {
+    right: calc(50vw - 110px);
+}
+}
